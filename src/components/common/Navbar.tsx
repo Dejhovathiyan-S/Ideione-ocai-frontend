@@ -49,29 +49,24 @@ export const Navbar: React.FC = () => {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-1.5">
-          <NavLink to="/awards" className={navLinkClass}>
-            Categories
-          </NavLink>
-          {isAuthenticated && (
-            <>
-              <NavLink to="/nominate" className={navLinkClass}>
-                Nominate
-              </NavLink>
-              <NavLink to="/dashboard" className={navLinkClass}>
-                My Nominations
-              </NavLink>
-            </>
-          )}
-          {isAdmin && (
-            <NavLink to="/admin" className={navLinkClass}>
-              <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
-                Command Center
-              </span>
+        {isAuthenticated && (
+          <nav className="hidden md:flex items-center gap-1.5">
+            <NavLink to="/nominate" className={navLinkClass}>
+              Nominate
             </NavLink>
-          )}
-        </nav>
+            <NavLink to="/dashboard" className={navLinkClass}>
+              My Nominations
+            </NavLink>
+            {isAdmin && (
+              <NavLink to="/admin" className={navLinkClass}>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
+                  Command Center
+                </span>
+              </NavLink>
+            )}
+          </nav>
+        )}
 
         {/* Right Actions */}
         <div className="hidden md:flex items-center gap-2.5">
@@ -132,13 +127,6 @@ export const Navbar: React.FC = () => {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden mt-2 pointer-events-auto glass-panel rounded-2xl p-4 space-y-2">
-          <NavLink
-            to="/awards"
-            onClick={() => setMobileOpen(false)}
-            className="block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5"
-          >
-            Award Categories
-          </NavLink>
           {isAuthenticated ? (
             <>
               <NavLink
