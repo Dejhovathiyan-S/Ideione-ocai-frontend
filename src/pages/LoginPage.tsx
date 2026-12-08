@@ -275,7 +275,7 @@ export const LoginPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
-                  onClick={() => fillDemo('user', 'aarav.mehta@example.org', 'User@2026!')}
+                  onClick={() => fillDemo('user', 'user@ocaiawards2026.org', 'User@2026!')}
                   className={`px-3 py-2 rounded-lg border text-xs transition-all ${
                     selectedDemoRole === 'user'
                       ? 'bg-gold-400/20 border-gold-400 text-gold-200 font-semibold shadow-gold'
