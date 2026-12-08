@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" fill="none">
+  <defs>
+    <linearGradient id="ocaiTrophyGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FAF3DC" />
+      <stop offset="40%" stop-color="#F3C64F" />
+      <stop offset="80%" stop-color="#E8A317" />
+      <stop offset="100%" stop-color="#A67C13" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="140" rx="26" fill="#120612" />
+  <rect x="3" y="3" width="114" height="134" rx="23" stroke="url(#ocaiTrophyGold)" stroke-width="2" />
+  <!-- Open Golden Heart Held Aloft -->
+  <path
+    d="M60 22 C52 10, 38 11, 38 22 C38 30, 48 37, 60 46 C72 37, 82 30, 82 22 C82 11, 68 10, 60 22 Z"
+    fill="none"
+    stroke="url(#ocaiTrophyGold)"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+  <!-- Raised Arms -->
+  <path
+    d="M44 33 C40 43, 44 53, 52 58 M76 33 C80 43, 76 53, 68 58"
+    fill="none"
+    stroke="url(#ocaiTrophyGold)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+  />
+  <!-- Head -->
+  <circle cx="60" cy="46" r="5" fill="url(#ocaiTrophyGold)" />
+  <!-- Contoured Statuette Body -->
+  <path
+    d="M51 57 C53 68, 56 80, 50 93 L70 93 C64 80, 67 68, 69 57 Z"
+    fill="url(#ocaiTrophyGold)"
+  />
+  <!-- Ruby Play Chest Emblem -->
+  <polygon points="56.5,61 65,65.5 56.5,70" fill="#b91c1c" stroke="#f3c64f" stroke-width="0.9" />
+  <!-- Gold Collar & Stepped Black Pedestal -->
+  <rect x="47" y="93" width="26" height="4" rx="1.5" fill="url(#ocaiTrophyGold)" />
+  <rect x="43" y="97" width="34" height="12" rx="2.5" fill="#070709" stroke="#e8a317" stroke-width="1.2" />
+  <rect x="39" y="108" width="42" height="5" rx="2" fill="#070709" stroke="#e8a317" stroke-width="1" />
+  <!-- OCAI AWARDS Label Below Trophy -->
+  <text
+    x="60"
+    y="128"
+    text-anchor="middle"
+    fill="#F3C64F"
+    font-family="Georgia, serif"
+    font-size="11"
+    font-weight="bold"
+    letter-spacing="1.2"
+  >OCAI AWARDS</text>
+</svg>
