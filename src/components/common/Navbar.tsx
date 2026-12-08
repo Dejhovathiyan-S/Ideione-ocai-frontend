@@ -50,9 +50,6 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-1.5">
-          <NavLink to={isAuthenticated ? '/home' : '/'} end className={navLinkClass}>
-            {isAuthenticated ? 'Home' : 'Ceremony'}
-          </NavLink>
           <NavLink to="/awards" className={navLinkClass}>
             Categories
           </NavLink>
@@ -135,14 +132,6 @@ export const Navbar: React.FC = () => {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden mt-2 pointer-events-auto glass-panel rounded-2xl p-4 space-y-2">
-          <NavLink
-            to={isAuthenticated ? '/home' : '/'}
-            end
-            onClick={() => setMobileOpen(false)}
-            className="block px-4 py-2.5 rounded-xl text-sm text-slate-200 hover:bg-white/5"
-          >
-            {isAuthenticated ? 'Home' : 'Ceremony'}
-          </NavLink>
           <NavLink
             to="/awards"
             onClick={() => setMobileOpen(false)}

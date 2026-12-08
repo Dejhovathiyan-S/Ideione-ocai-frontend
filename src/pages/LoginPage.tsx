@@ -37,7 +37,7 @@ export const LoginPage: React.FC = () => {
     } else if (role === 'admin') {
       navigate('/admin', { replace: true });
     } else {
-      navigate('/home', { replace: true });
+      navigate('/dashboard', { replace: true });
     }
   };
 

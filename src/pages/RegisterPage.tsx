@@ -73,7 +73,7 @@ export const RegisterPage: React.FC = () => {
         organization: form.organization.trim(),
         password: form.password,
       });
-      navigate('/home', { replace: true });
+      navigate('/dashboard', { replace: true });
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {

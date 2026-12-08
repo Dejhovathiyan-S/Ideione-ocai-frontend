@@ -254,7 +254,7 @@ export const OcaiTrophySculpture: React.FC<{
     if (rootRef.current && !reducedMotion) {
       if (centered) {
         rootRef.current.position.x = THREE.MathUtils.damp(rootRef.current.position.x, 0, 5, dt);
-        rootRef.current.position.y = THREE.MathUtils.damp(rootRef.current.position.y, -0.1, 5, dt);
+        rootRef.current.position.y = THREE.MathUtils.damp(rootRef.current.position.y, -0.22, 5, dt);
         if (!interactiveOrbit) {
           rootRef.current.rotation.y += dt * 0.45;
         }
@@ -369,7 +369,11 @@ export const OcaiTrophySculpture: React.FC<{
         rotationIntensity={reducedMotion ? 0 : 0.04}
         floatIntensity={reducedMotion ? 0 : 0.14}
       >
-        <group ref={rootRef} position={[centered ? 0 : 2.1, -0.1, 0]} scale={0.84}>
+        <group
+          ref={rootRef}
+          position={[centered ? 0 : 2.1, centered ? -0.22 : -0.1, 0]}
+          scale={centered ? 0.78 : 0.84}
+        >
           {/* Stepped Glossy Black Cylindrical Pedestal */}
           <group position={[0, -0.84, 0]}>
             {/* Bottom wide beveled plinth */}
@@ -469,7 +473,13 @@ export const OcaiTrophySculpture: React.FC<{
       </Float>
 
       {interactiveOrbit && (
-        <OrbitControls enableZoom={false} enablePan={false} autoRotate autoRotateSpeed={1.2} />
+        <OrbitControls
+          target={[0, 0.55, 0]}
+          enableZoom={false}
+          enablePan={false}
+          autoRotate
+          autoRotateSpeed={1.2}
+        />
       )}
     </>
   );
