@@ -191,14 +191,30 @@ export const TrivasilLogo: React.FC<PartnerLogoProps> = ({
 };
 
 export const OFFICIAL_PARTNERS = [
-  { name: 'IdiaOne™ Events', role: 'Presenting Organizer', url: 'https://idiaone.com' },
+  {
+    name: 'IdiaOne™ Events',
+    role: 'Presenting Organizer',
+    url: 'https://idiaone.com/brands/ocai-awards',
+  },
   { name: 'Peakstars™', role: 'Co-Presenter', url: 'https://peakstars.in' },
-  { name: 'IO IdiaOne Labs', role: 'Technology Partner', url: 'https://idiaone.com' },
+  {
+    name: 'IO IdiaOne Labs',
+    role: 'Technology Partner',
+    url: 'https://idiaone.com/brands/io-labs',
+  },
   { name: 'Blinkspot', role: 'Hydration & Ecosystem', url: 'https://blinkspot.in' },
-  { name: 'Wowarth', role: 'Beverage Partner', url: 'https://wowarth.com' },
+  {
+    name: 'Wowarth',
+    role: 'Beverage Partner',
+    url: 'https://idiaone.com/brands/ocai-awards',
+  },
   { name: 'ZeroThirst', role: 'Hydration Partner', url: 'https://zerothirst.in' },
   { name: 'DumYard', role: 'GoGreen Partner', url: 'https://dumyard.com' },
-  { name: 'Trivasil', role: 'Legal Partner', url: 'https://idiaone.com' },
+  {
+    name: 'Trivasil',
+    role: 'Legal Partner',
+    url: 'https://idiaone.com/brands/ocai-awards',
+  },
 ] as const;
 
 export const PartnerBrandLogo: React.FC<{
