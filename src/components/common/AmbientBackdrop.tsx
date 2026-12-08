@@ -36,7 +36,10 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
   }, []);
 
   return (
-    <div ref={scopeRef} className={`relative min-h-screen bg-obsidian-950 overflow-hidden ${className}`}>
+    <div
+      ref={scopeRef}
+      className={`relative min-h-screen w-full flex-1 bg-obsidian-950 overflow-hidden ${className}`}
+    >
       {/* Harmonized OCAI Velvet Plum & Champagne-Gold Studio Glows */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <div className="absolute -top-40 right-[-8%] w-[580px] h-[580px] rounded-full bg-ocai-burgundy/35 blur-[140px]" />
@@ -52,7 +55,7 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
         />
       </div>
 
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-10 w-full">{children}</div>
     </div>
   );
 };

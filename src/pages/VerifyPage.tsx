@@ -67,7 +67,7 @@ export const VerifyPage: React.FC = () => {
 
   return (
     <AmbientBackdrop className="pt-28 pb-20 px-4 flex items-center justify-center">
-      <div className="w-full max-w-lg space-y-4">
+      <div className="w-full max-w-lg mx-auto space-y-4">
         <form
           onSubmit={handleSearchSubmit}
           className="glass-panel-subtle rounded-2xl p-2 flex items-center gap-2"
