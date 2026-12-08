@@ -30,6 +30,7 @@ export const LoginPage: React.FC = () => {
   const [twoFaCode, setTwoFaCode] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [selectedDemoRole, setSelectedDemoRole] = useState<'user' | 'admin' | null>(null);
 
   const navigateAfterAuth = (role: string) => {
     if (fromPath && fromPath !== '/') {
@@ -82,7 +83,8 @@ export const LoginPage: React.FC = () => {
     }
   };
 
-  const fillDemo = (demoEmail: string, demoPassword: string) => {
+  const fillDemo = (demoRole: 'user' | 'admin', demoEmail: string, demoPassword: string) => {
+    setSelectedDemoRole(demoRole);
     setEmail(demoEmail);
     setPassword(demoPassword);
     setError('');
@@ -273,15 +275,23 @@ export const LoginPage: React.FC = () => {
               <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
-                  onClick={() => fillDemo('aarav.mehta@example.org', 'User@2026!')}
-                  className="px-3 py-2 rounded-lg bg-white/5 hover:bg-gold-400/15 border border-white/10 text-xs text-slate-200 transition-colors"
+                  onClick={() => fillDemo('user', 'aarav.mehta@example.org', 'User@2026!')}
+                  className={`px-3 py-2 rounded-lg border text-xs transition-all ${
+                    selectedDemoRole === 'user'
+                      ? 'bg-gold-400/20 border-gold-400 text-gold-200 font-semibold shadow-gold'
+                      : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-200'
+                  }`}
                 >
                   User (Nominee)
                 </button>
                 <button
                   type="button"
-                  onClick={() => fillDemo('admin@ocaiawards2026.org', 'Admin@2026!')}
-                  className="px-3 py-2 rounded-lg bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-xs text-gold-200 font-semibold transition-colors"
+                  onClick={() => fillDemo('admin', 'admin@ocaiawards2026.org', 'Admin@2026!')}
+                  className={`px-3 py-2 rounded-lg border text-xs transition-all ${
+                    selectedDemoRole === 'admin'
+                      ? 'bg-gold-400/20 border-gold-400 text-gold-200 font-semibold shadow-gold'
+                      : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-200'
+                  }`}
                 >
                   Admin
                 </button>

@@ -15,6 +15,8 @@ export const VerifyPage: React.FC = () => {
   const [record, setRecord] = useState<VerifyNominationResult | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [verifyNonce, setVerifyNonce] = useState(0);
+  const [verifiedAt, setVerifiedAt] = useState<string>('');
 
   useEffect(() => {
     setLookupId(nominationId);
@@ -26,11 +28,15 @@ export const VerifyPage: React.FC = () => {
     let active = true;
     setLoading(true);
     setError('');
+    setRecord(null);
 
     nominationsApi
-      .verify(nominationId)
+      .verify(nominationId.trim().toUpperCase())
       .then((res) => {
-        if (active) setRecord(res.data);
+        if (active) {
+          setRecord(res.data);
+          setVerifiedAt(new Date().toLocaleTimeString());
+        }
       })
       .catch((err) => {
         if (active) setError(extractErrorMessage(err));
@@ -42,12 +48,20 @@ export const VerifyPage: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [nominationId]);
+  }, [nominationId, verifyNonce]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (lookupId.trim()) {
-      navigate(`/verify/${encodeURIComponent(lookupId.trim().toUpperCase())}`);
+    const cleaned = lookupId.trim().toUpperCase();
+    if (!cleaned) {
+      setRecord(null);
+      setError('Please enter a Nomination ID (e.g. OCAI-2026-000001).');
+      return;
+    }
+    if (cleaned === nominationId.trim().toUpperCase()) {
+      setVerifyNonce((n) => n + 1);
+    } else {
+      navigate(`/verify/${encodeURIComponent(cleaned)}`);
     }
   };
 
@@ -64,13 +78,14 @@ export const VerifyPage: React.FC = () => {
             value={lookupId}
             onChange={(e) => setLookupId(e.target.value)}
             placeholder="Verify ID (e.g. OCAI-2026-000001)"
-            className="flex-1 bg-transparent text-xs font-mono text-slate-100 focus:outline-none"
+            className="flex-1 bg-transparent text-xs font-mono text-slate-100 focus:outline-none uppercase"
           />
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-gold-300 to-gold-500 text-obsidian-950"
+            disabled={loading}
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-gold-300 to-gold-500 text-obsidian-950 hover:brightness-110 disabled:opacity-60 transition-all cursor-pointer"
           >
-            Verify
+            {loading ? 'Checking...' : 'Verify'}
           </button>
         </form>
 
@@ -127,6 +142,11 @@ export const VerifyPage: React.FC = () => {
                   {record.nomineeName}
                 </h1>
                 <p className="font-mono text-xs text-gold-300">{record.nominationId}</p>
+                {verifiedAt && (
+                  <p className="text-[10px] text-emerald-300/80 font-mono">
+                    Live Registry Check &bull; {verifiedAt}
+                  </p>
+                )}
               </div>
 
               <div className="rounded-2xl bg-obsidian-950/80 border border-white/10 p-5 text-left space-y-3 text-xs">
