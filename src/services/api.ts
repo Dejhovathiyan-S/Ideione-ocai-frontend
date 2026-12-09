@@ -1,4 +1,4 @@
-import axios, { AxiosError } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import type {
   AdminDashboardStats,
   AdminUserSummary,
@@ -21,8 +21,12 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 45000,
 });
+
+interface RetryableConfig extends InternalAxiosRequestConfig {
+  __retried?: boolean;
+}
 
 apiClient.interceptors.request.use((config) => {
   const token = localStorage.getItem('ocai_token');
@@ -34,7 +38,17 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error: AxiosError<ApiResponse<unknown>>) => {
+  async (error: AxiosError<ApiResponse<unknown>>) => {
+    const config = error.config as RetryableConfig | undefined;
+    if (
+      config &&
+      !config.__retried &&
+      (error.code === 'ECONNABORTED' || error.message.toLowerCase().includes('timeout'))
+    ) {
+      config.__retried = true;
+      return apiClient.request(config);
+    }
+
     if (error.response?.status === 401) {
       const currentPath = window.location.pathname;
       if (currentPath !== '/login' && currentPath !== '/register') {
@@ -50,6 +64,9 @@ export const extractErrorMessage = (error: unknown): string => {
   if (axios.isAxiosError(error)) {
     const data = error.response?.data as ApiResponse<unknown> | undefined;
     if (data?.message) return data.message;
+    if (error.code === 'ECONNABORTED' || error.message.toLowerCase().includes('timeout')) {
+      return 'Server took too long to respond while waking up. Please try again.';
+    }
     if (error.message) return error.message;
   }
   if (error instanceof Error) return error.message;

@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/common/Footer';
 import { Navbar } from './components/common/Navbar';
 import { ProtectedRoute } from './components/common/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
+import { apiClient } from './services/api';
 import { AdminPage } from './pages/AdminPage';
 import { AwardsPage } from './pages/AwardsPage';
 import { DashboardPage } from './pages/DashboardPage';
@@ -19,6 +20,12 @@ import { VerifyPage } from './pages/VerifyPage';
 const AppShell: React.FC = () => {
   const { pathname } = useLocation();
   const showFooter = pathname === '/' || pathname === '/home';
+
+  useEffect(() => {
+    void apiClient.get('/health').catch(() => {
+      // Silent pre-warm for serverless cold starts
+    });
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-obsidian-950 text-slate-100">
