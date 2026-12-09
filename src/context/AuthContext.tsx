@@ -14,6 +14,7 @@ interface AuthContextValue {
   isAdmin: boolean;
   login: (email: string, password: string) => Promise<LoginOutcome>;
   complete2faLogin: (tempToken: string, code: string) => Promise<User>;
+  recover2faLogin: (tempToken: string, password: string, mobile: string) => Promise<User>;
   register: (payload: {
     name: string;
     email: string;
@@ -102,6 +103,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [persistSession]
   );
 
+  const recover2faLogin = useCallback(
+    async (tempToken: string, password: string, mobile: string): Promise<User> => {
+      const res = await authApi.recover2fa({ tempToken, password, mobile });
+      persistSession(res.data.token, res.data.user);
+      return res.data.user;
+    },
+    [persistSession]
+  );
+
   const register = useCallback(
     async (payload: {
       name: string;
@@ -127,6 +137,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isAdmin: Boolean(user && user.role === 'admin'),
         login,
         complete2faLogin,
+        recover2faLogin,
         register,
         logout,
         refreshUser,

@@ -86,6 +86,35 @@ export const authApi = {
     );
     return res.data;
   },
+  recover2fa: async (payload: { tempToken: string; password: string; mobile: string }) => {
+    const res = await apiClient.post<ApiResponse<{ token: string; user: User }>>(
+      '/auth/2fa/recover',
+      payload
+    );
+    return res.data;
+  },
+  forgotPassword: async (payload: { email: string; mobile: string }) => {
+    const res = await apiClient.post<
+      ApiResponse<{
+        resetToken: string;
+        email: string;
+        twoFactorEnabled: boolean;
+        expiresInMinutes: number;
+      }>
+    >('/auth/forgot-password', payload);
+    return res.data;
+  },
+  resetPassword: async (payload: {
+    resetToken: string;
+    newPassword: string;
+    disable2fa?: boolean;
+  }) => {
+    const res = await apiClient.post<ApiResponse<{ twoFactorDisabled: boolean }>>(
+      '/auth/reset-password',
+      payload
+    );
+    return res.data;
+  },
   getMe: async () => {
     const res = await apiClient.get<ApiResponse<{ user: User }>>('/auth/me');
     return res.data;
@@ -121,6 +150,13 @@ export const authApi = {
     const res = await apiClient.post<ApiResponse<{ user: User }>>('/auth/2fa/disable', {
       password,
     });
+    return res.data;
+  },
+  regenerateBackupCodes: async (password: string) => {
+    const res = await apiClient.post<ApiResponse<{ backupCodes: string[] }>>(
+      '/auth/2fa/backup-codes',
+      { password }
+    );
     return res.data;
   },
 };

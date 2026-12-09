@@ -7,6 +7,7 @@ import { AuthProvider } from './context/AuthContext';
 import { AdminPage } from './pages/AdminPage';
 import { AwardsPage } from './pages/AwardsPage';
 import { DashboardPage } from './pages/DashboardPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
 import { HomePage } from './pages/HomePage';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
@@ -29,6 +30,7 @@ const AppShell: React.FC = () => {
           <Route path="/awards" element={<AwardsPage />} />
           <Route path="/verify/:nominationId" element={<VerifyPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           <Route path="/register" element={<RegisterPage />} />
 
           {/* Dedicated Authenticated Home Page (exact luxury 3D look, separated from /) */}

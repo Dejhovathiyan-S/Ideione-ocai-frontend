@@ -9,6 +9,7 @@ import {
   KeyRound,
   Lock,
   Mail,
+  Phone,
   ShieldCheck,
 } from 'lucide-react';
 import { AmbientBackdrop } from '../components/common/AmbientBackdrop';
@@ -18,7 +19,7 @@ import { useAuth } from '../context/AuthContext';
 import { extractErrorMessage } from '../services/api';
 
 export const LoginPage: React.FC = () => {
-  const { login, complete2faLogin } = useAuth();
+  const { login, complete2faLogin, recover2faLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const fromPath = (location.state as { from?: { pathname?: string } } | null)?.from?.pathname;
@@ -28,6 +29,8 @@ export const LoginPage: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [temp2faToken, setTemp2faToken] = useState('');
   const [twoFaCode, setTwoFaCode] = useState('');
+  const [recover2faMode, setRecover2faMode] = useState(false);
+  const [recoveryMobile, setRecoveryMobile] = useState('');
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [selectedDemoRole, setSelectedDemoRole] = useState<'user' | 'admin' | null>(null);
@@ -75,6 +78,24 @@ export const LoginPage: React.FC = () => {
     setSubmitting(true);
     try {
       const loggedInUser = await complete2faLogin(temp2faToken, twoFaCode.trim());
+      navigateAfterAuth(loggedInUser.role);
+    } catch (err) {
+      setError(extractErrorMessage(err));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleRecover2fa = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    if (!recoveryMobile.trim()) {
+      setError('Please enter your registered mobile number to disable and bypass 2FA.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const loggedInUser = await recover2faLogin(temp2faToken, password, recoveryMobile.trim());
       navigateAfterAuth(loggedInUser.role);
     } catch (err) {
       setError(extractErrorMessage(err));
@@ -171,46 +192,106 @@ export const LoginPage: React.FC = () => {
             )}
 
             {temp2faToken ? (
-              <form onSubmit={handleVerify2fa} className="space-y-4">
-                <div className="rounded-2xl bg-gold-400/10 border border-gold-400/30 p-3.5 text-xs text-gold-200">
-                  Two-Factor Authentication is active on this account. Enter your 6-digit
-                  authenticator code or a backup recovery code.
-                </div>
-                <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Authenticator / Backup Code
-                  </label>
-                  <input
-                    type="text"
-                    autoFocus
-                    required
-                    value={twoFaCode}
-                    onChange={(e) => setTwoFaCode(e.target.value)}
-                    placeholder="123456 or OCAI-XXXX-XXXX"
-                    className="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-gold-400/40 font-mono text-center tracking-widest text-sm text-gold-200 focus:outline-none focus:border-gold-400"
-                  />
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="flex-1 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold"
-                  >
-                    {submitting ? 'Verifying...' : 'Verify & Sign In'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setTemp2faToken('');
-                      setTwoFaCode('');
-                      setError('');
-                    }}
-                    className="px-4 py-3.5 rounded-xl text-xs border border-white/15 text-slate-300"
-                  >
-                    Back
-                  </button>
-                </div>
-              </form>
+              recover2faMode ? (
+                <form onSubmit={handleRecover2fa} className="space-y-4">
+                  <div className="rounded-2xl bg-amber-500/10 border border-amber-400/35 p-3.5 text-xs text-amber-100 leading-relaxed">
+                    Lost your 6-digit authenticator code and backup codes? Confirm your{' '}
+                    <strong>registered mobile number</strong> to verify ownership, turn off 2FA,
+                    and sign in.
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Registered Mobile Number *
+                    </label>
+                    <div className="relative">
+                      <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="tel"
+                        autoFocus
+                        required
+                        value={recoveryMobile}
+                        onChange={(e) => setRecoveryMobile(e.target.value)}
+                        placeholder="+91 98201 55102"
+                        className="w-full pl-10 pr-4 py-3 rounded-xl bg-obsidian-950/90 border border-gold-400/40 text-sm text-slate-100 focus:outline-none focus:border-gold-400"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="flex-1 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold"
+                    >
+                      {submitting ? 'Recovering...' : 'Reset 2FA & Sign In'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRecover2faMode(false);
+                        setError('');
+                      }}
+                      className="px-4 py-3.5 rounded-xl text-xs border border-white/15 text-slate-300"
+                    >
+                      Back
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                <form onSubmit={handleVerify2fa} className="space-y-4">
+                  <div className="rounded-2xl bg-gold-400/10 border border-gold-400/30 p-3.5 text-xs text-gold-200 leading-relaxed">
+                    Two-Factor Authentication is active on this account. Enter your 6-digit
+                    authenticator code (±60s sync window) or a backup recovery code (e.g.{' '}
+                    <code className="font-mono">OCAI-XXXX-XXXX</code>).
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                      Authenticator / Backup Code
+                    </label>
+                    <input
+                      type="text"
+                      autoFocus
+                      required
+                      value={twoFaCode}
+                      onChange={(e) => setTwoFaCode(e.target.value)}
+                      placeholder="123456 or OCAI-XXXX-XXXX"
+                      className="w-full px-4 py-3 rounded-xl bg-obsidian-950/90 border border-gold-400/40 font-mono text-center tracking-widest text-sm text-gold-200 focus:outline-none focus:border-gold-400"
+                    />
+                  </div>
+                  <div className="flex gap-2">
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="flex-1 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold"
+                    >
+                      {submitting ? 'Verifying...' : 'Verify & Sign In'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTemp2faToken('');
+                        setTwoFaCode('');
+                        setRecover2faMode(false);
+                        setError('');
+                      }}
+                      className="px-4 py-3.5 rounded-xl text-xs border border-white/15 text-slate-300"
+                    >
+                      Back
+                    </button>
+                  </div>
+                  <div className="text-center pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRecover2faMode(true);
+                        setError('');
+                      }}
+                      className="text-xs text-gold-300 hover:underline font-medium"
+                    >
+                      6-digit code not working or forgot backup codes? Recover 2FA
+                    </button>
+                  </div>
+                </form>
+              )
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
@@ -231,9 +312,15 @@ export const LoginPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Password
-                  </label>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="block text-xs font-medium text-slate-300">Password</label>
+                    <Link
+                      to="/forgot-password"
+                      className="text-xs text-gold-300 hover:underline font-medium"
+                    >
+                      Forgot password?
+                    </Link>
+                  </div>
                   <div className="relative">
                     <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input

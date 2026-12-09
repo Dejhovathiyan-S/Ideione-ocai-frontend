@@ -39,6 +39,7 @@ export const ProfilePage: React.FC = () => {
   const [totpCode, setTotpCode] = useState('');
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [disablePassword, setDisablePassword] = useState('');
+  const [regenPassword, setRegenPassword] = useState('');
   const [loading2fa, setLoading2fa] = useState(false);
 
   const [toast, setToast] = useState('');
@@ -136,6 +137,22 @@ export const ProfilePage: React.FC = () => {
       setDisablePassword('');
       setBackupCodes([]);
       showToast('Two-Factor Authentication has been disabled.');
+    } catch (err) {
+      setError(extractErrorMessage(err));
+    } finally {
+      setLoading2fa(false);
+    }
+  };
+
+  const handleRegenerateBackupCodes = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError('');
+    setLoading2fa(true);
+    try {
+      const res = await authApi.regenerateBackupCodes(regenPassword);
+      setBackupCodes(res.data.backupCodes);
+      setRegenPassword('');
+      showToast('New one-time backup recovery codes generated. Save them securely.');
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {
@@ -365,10 +382,23 @@ export const ProfilePage: React.FC = () => {
                   </div>
 
                   {backupCodes.length > 0 && (
-                    <div className="rounded-2xl bg-obsidian-950/90 border border-gold-400/35 p-4 space-y-2">
-                      <p className="text-xs font-bold text-gold-200">
-                        Save Your One-Time Backup Recovery Codes:
-                      </p>
+                    <div className="rounded-2xl bg-obsidian-950/90 border border-gold-400/35 p-4 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-bold text-gold-200">
+                          Save Your One-Time Backup Recovery Codes:
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void navigator.clipboard.writeText(backupCodes.join('\n'));
+                            showToast('All backup recovery codes copied.');
+                          }}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] text-slate-200 border border-white/10"
+                        >
+                          <Copy className="w-3 h-3 text-gold-300" />
+                          Copy All
+                        </button>
+                      </div>
                       <div className="grid grid-cols-2 gap-2 font-mono text-xs text-slate-200">
                         {backupCodes.map((c) => (
                           <div
@@ -381,6 +411,30 @@ export const ProfilePage: React.FC = () => {
                       </div>
                     </div>
                   )}
+
+                  <form
+                    onSubmit={handleRegenerateBackupCodes}
+                    className="space-y-3 pt-2 border-t border-white/10"
+                  >
+                    <label className="block text-xs text-slate-300">
+                      Forgot or used backup codes? Confirm password to generate 6 fresh codes:
+                    </label>
+                    <input
+                      type="password"
+                      required
+                      value={regenPassword}
+                      onChange={(e) => setRegenPassword(e.target.value)}
+                      placeholder="Enter account password"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/15 text-sm text-slate-100"
+                    />
+                    <button
+                      type="submit"
+                      disabled={loading2fa}
+                      className="px-4 py-2 rounded-xl text-xs font-semibold bg-gold-400/15 border border-gold-400/35 text-gold-200 hover:bg-gold-400/25"
+                    >
+                      {loading2fa ? 'Generating...' : 'Regenerate Backup Codes'}
+                    </button>
+                  </form>
 
                   <form onSubmit={handleDisable2fa} className="space-y-3 pt-2 border-t border-white/10">
                     <label className="block text-xs text-slate-300">
