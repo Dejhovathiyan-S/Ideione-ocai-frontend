@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock,
-  Command,
   Download,
   Edit3,
   ExternalLink,
@@ -363,15 +362,17 @@ export const AdminPage: React.FC = () => {
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-950/80 border border-gold-400/30 text-gold-200 hover:bg-gold-400/10"
+              className="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-semibold bg-obsidian-950/80 border border-gold-400/30 text-gold-200 hover:bg-gold-400/10"
             >
-              <Command className="w-3.5 h-3.5" />
-              Spotlight
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10">⌘K</kbd>
+              <Search className="w-3.5 h-3.5" />
+              Quick Search
+              <kbd className="hidden lg:inline-block font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/10">
+                Ctrl+K
+              </kbd>
             </button>
 
             {(
@@ -392,7 +393,7 @@ export const AdminPage: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border ${
+                  className={`inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-semibold transition-all border ${
                     activeTab === tab.id
                       ? 'bg-gold-400/20 border-gold-400 text-gold-200 shadow-gold'
                       : 'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10'
@@ -1512,9 +1513,9 @@ export const AdminPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setPaletteOpen(false)}
-                className="text-xs text-slate-400 hover:text-slate-200"
+                className="px-2.5 py-1 rounded-lg bg-white/5 text-xs text-slate-300 hover:text-slate-100"
               >
-                ESC
+                Close
               </button>
             </div>
 
