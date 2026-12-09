@@ -41,7 +41,7 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = ({
       className={`relative min-h-screen w-full flex-1 bg-obsidian-950 overflow-hidden ${className}`}
     >
       {/* Harmonized OCAI Velvet Plum & Champagne-Gold Studio Glows */}
-      <div className="pointer-events-none fixed inset-0 z-0">
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -top-40 right-[-8%] w-[580px] h-[580px] rounded-full bg-ocai-burgundy/35 blur-[140px]" />
         <div className="absolute top-[30%] -left-36 w-[500px] h-[500px] rounded-full bg-ocai-plum/38 blur-[140px]" />
         <div className="absolute -bottom-36 right-[18%] w-[460px] h-[460px] rounded-full bg-gold-400/10 blur-[130px]" />

@@ -548,7 +548,7 @@ export const NominatePage: React.FC = () => {
           {/* Left: Multi-Step Wizard Form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-6"
+            className="lg:col-span-7 min-w-0 w-full glass-panel rounded-3xl p-5 sm:p-8 space-y-6"
           >
             {/* Stepper Pills + Animated Progress Rail */}
             <div className="space-y-3">
@@ -1030,7 +1030,7 @@ export const NominatePage: React.FC = () => {
           </form>
 
           {/* Right: Live Digital Nomination Pass */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
+          <div className="lg:col-span-5 min-w-0 w-full lg:sticky lg:top-28 space-y-4">
             <NominationPassCard
               nominateFor={nominateFor}
               nomineeName={nomineeName}

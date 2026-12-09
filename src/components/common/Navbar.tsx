@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
   };
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+    `px-3.5 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap ${
       isActive
         ? 'bg-gold-400/15 text-gold-200 border border-gold-400/35 shadow-[0_0_20px_-6px_rgba(232,163,23,0.5)]'
         : 'text-slate-300 hover:text-gold-200 hover:bg-white/5'
@@ -32,17 +32,17 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 lg:px-8 pt-4 pointer-events-none">
-      <div className="max-w-7xl mx-auto pointer-events-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto pointer-events-auto glass-panel rounded-2xl px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2">
         {/* Brand Emblem — Original OCAI Golden Heart Trophy + OCAI AWARDS below */}
-        <Link to={isAuthenticated ? '/home' : '/'} className="flex items-center gap-3 group">
-          <div className="px-2 py-1 rounded-xl bg-gradient-to-b from-ocai-plum/70 to-obsidian-950 border border-gold-400/40 shadow-gold group-hover:scale-105 transition-transform">
-            <OcaiLogoMark className="w-7 h-8" showTextBelow={true} />
+        <Link to={isAuthenticated ? '/home' : '/'} className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <div className="px-2 py-1 rounded-xl bg-gradient-to-b from-ocai-plum/70 to-obsidian-950 border border-gold-400/40 shadow-gold group-hover:scale-105 transition-transform shrink-0">
+            <OcaiLogoMark className="w-6 h-7 sm:w-7 sm:h-8" showTextBelow={true} />
           </div>
-          <div>
-            <div className="font-display text-sm sm:text-base font-bold tracking-[0.14em] text-gold-gradient">
+          <div className="min-w-0">
+            <div className="font-display text-sm sm:text-base font-bold tracking-[0.12em] sm:tracking-[0.14em] text-gold-gradient whitespace-nowrap">
               OCAI AWARDS
             </div>
-            <div className="text-[10px] uppercase tracking-[0.24em] text-gold-200/80">
+            <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.24em] text-gold-200/80 whitespace-nowrap">
               IdiaOne Events &bull; 2026
             </div>
           </div>
@@ -50,7 +50,7 @@ export const Navbar: React.FC = () => {
 
         {/* Desktop Nav */}
         {isAuthenticated && (
-          <nav className="hidden md:flex items-center gap-1.5">
+          <nav className="hidden lg:flex items-center gap-1.5">
             <NavLink to="/nominate" className={navLinkClass}>
               Nominate
             </NavLink>
@@ -59,7 +59,7 @@ export const Navbar: React.FC = () => {
             </NavLink>
             {isAdmin && (
               <NavLink to="/admin" className={navLinkClass}>
-                <span className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
                   <ShieldCheck className="w-3.5 h-3.5 text-gold-400" />
                   Command Center
                 </span>
@@ -69,7 +69,7 @@ export const Navbar: React.FC = () => {
         )}
 
         {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-2.5">
+        <div className="hidden lg:flex items-center gap-2.5 shrink-0">
           {isAuthenticated && user ? (
             <>
               <Link
@@ -112,8 +112,8 @@ export const Navbar: React.FC = () => {
           )}
         </div>
 
-        {/* Mobile Toggle */}
-        <div className="md:hidden flex items-center gap-2">
+        {/* Mobile & Tablet Toggle */}
+        <div className="lg:hidden flex items-center gap-2 shrink-0">
           <button
             onClick={() => setMobileOpen((prev) => !prev)}
             className="p-2 rounded-xl text-slate-300 hover:text-gold-300 hover:bg-white/5"
@@ -124,9 +124,9 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer */}
       {mobileOpen && (
-        <div className="md:hidden mt-2 pointer-events-auto glass-panel rounded-2xl p-4 space-y-2">
+        <div className="lg:hidden mt-2 pointer-events-auto glass-panel rounded-2xl p-4 space-y-2">
           {isAuthenticated ? (
             <>
               <NavLink

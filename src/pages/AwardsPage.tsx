@@ -68,15 +68,15 @@ export const AwardsPage: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="relative">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto">
+              <div className="relative w-full sm:w-64">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search title, criteria..."
-                  className="w-64 pl-10 pr-9 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-gold-400/60"
+                  className="w-full pl-10 pr-9 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-gold-400/60"
                 />
                 {search && (
                   <button
@@ -93,7 +93,7 @@ export const AwardsPage: React.FC = () => {
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value as 'true' | 'all')}
-                className="px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-sm text-slate-200 focus:outline-none focus:border-gold-400/60"
+                className="w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-obsidian-950/90 border border-white/15 text-sm text-slate-200 focus:outline-none focus:border-gold-400/60"
               >
                 <option value="true">Active Only</option>
                 <option value="all">Include Archived</option>

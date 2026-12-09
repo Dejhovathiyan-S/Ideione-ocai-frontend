@@ -22,6 +22,10 @@ const AppShell: React.FC = () => {
   const showFooter = pathname === '/' || pathname === '/home';
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  useEffect(() => {
     void apiClient.get('/health').catch(() => {
       // Silent pre-warm for serverless cold starts
     });

@@ -226,7 +226,7 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
         style={{ opacity: stageOpacity }}
       >
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(232,163,23,0.14),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(106,25,64,0.34),transparent_60%)]" />
-        <div className="w-full h-full">
+        <div className="w-full h-full opacity-30 sm:opacity-45 lg:opacity-100 transition-opacity duration-300">
           <TrophyStage
             scrollStateRef={scrollStateRef}
             accentColor={hoveredAccent || '#881337'}
@@ -237,23 +237,25 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
       {/* CHAPTER 1: HERO ARRIVAL */}
       <section
         id="hero"
-        className="relative z-10 min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8"
+        className="relative z-10 min-h-screen flex items-center pt-28 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8"
       >
-        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel-subtle border border-gold-400/35 text-xs font-semibold uppercase tracking-[0.22em] text-gold-200">
-              <Crown className="w-3.5 h-3.5 text-gold-400" />
-              {mode === 'authenticated' && user
-                ? `Welcome Back, ${user.name} • OCAI 2026`
-                : 'Official 2026 Global Nominations Open'}
+        <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7 min-w-0 space-y-5 sm:space-y-6">
+            <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full glass-panel-subtle border border-gold-400/35 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-gold-200 max-w-full">
+              <Crown className="w-3.5 h-3.5 text-gold-400 shrink-0" />
+              <span className="truncate">
+                {mode === 'authenticated' && user
+                  ? `Welcome Back, ${user.name} • OCAI 2026`
+                  : 'Official 2026 Nominations Open'}
+              </span>
             </div>
 
-            <h1 className="font-display text-4xl sm:text-6xl lg:text-[4.15rem] font-bold leading-[1.06] tracking-tight text-slate-50">
+            <h1 className="font-display text-3xl sm:text-5xl lg:text-[4.15rem] font-bold leading-[1.08] tracking-tight text-slate-50">
               Honoring the{' '}
               <span className="text-gold-gradient">Architects of Impact</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed">
               Welcome to the <strong className="text-gold-200">OCAI Awards 2026</strong>{' '}
               Nomination &amp; Adjudication Portal by IdiaOne Events. Scroll to choreograph
               the sculpted OCAI Golden Heart Trophy, explore curated categories, and submit
@@ -261,19 +263,19 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
             </p>
 
             {/* Primary CTAs tailored cleanly for Landing vs Authenticated Home */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-1">
               {mode === 'authenticated' ? (
                 <>
                   <Link
                     to="/nominate"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold hover:brightness-110 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold hover:brightness-110 transition-all"
                   >
                     Submit Nomination
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <Link
                     to="/dashboard"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold glass-panel text-slate-100 hover:border-gold-400/45 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold glass-panel text-slate-100 hover:border-gold-400/45 transition-all"
                   >
                     My Nominations
                   </Link>
@@ -282,14 +284,14 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
                 <>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold hover:brightness-110 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-obsidian-950 shadow-gold hover:brightness-110 transition-all"
                   >
                     Nominate Now
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
                     href="#categories"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold glass-panel text-slate-100 hover:border-gold-400/45 transition-all"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold glass-panel text-slate-100 hover:border-gold-400/45 transition-all"
                   >
                     <Compass className="w-4 h-4 text-gold-400" />
                     Explore Categories
@@ -299,11 +301,11 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
             </div>
 
             {/* Live Ceremony Gala Countdown */}
-            <div className="glass-panel-subtle rounded-2xl p-4 max-w-xl">
-              <p className="text-[10px] uppercase tracking-[0.25em] text-gold-300 font-semibold mb-2.5">
+            <div className="glass-panel-subtle rounded-2xl p-4 w-full max-w-xl">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-gold-300 font-semibold mb-2.5">
                 Grand Gala 2026 Countdown
               </p>
-              <div className="grid grid-cols-4 gap-3 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 text-center">
                 {[
                   { label: 'Days', val: countdown.days },
                   { label: 'Hours', val: countdown.hours },
@@ -327,12 +329,12 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
 
             {/* Live Anonymized Nomination Pulse Ticker */}
             {pulseItems.length > 0 && (
-              <div className="glass-panel-subtle rounded-full px-4 py-2 max-w-xl flex items-center gap-3 overflow-hidden">
+              <div className="glass-panel-subtle rounded-2xl sm:rounded-full px-4 py-2.5 sm:py-2 w-full max-w-xl flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 overflow-hidden">
                 <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-widest text-emerald-300 font-bold shrink-0">
                   <Activity className="w-3.5 h-3.5 animate-pulse" />
                   Live Pulse
                 </span>
-                <div className="text-xs text-slate-300 truncate">
+                <div className="text-xs text-slate-300 min-w-0 flex-1 break-words sm:truncate">
                   {pulseItems[0].categoryTitle} ({pulseItems[0].ageGroup} yrs) &bull;{' '}
                   <span className="text-gold-300">{pulseItems[0].relativeTime}</span>
                   {pulseItems[1]
@@ -348,10 +350,10 @@ export const CeremonyExperience: React.FC<CeremonyExperienceProps> = ({ mode }) 
       </section>
 
       {/* CHAPTER 2: GOVERNANCE & INTEGRITY PILLARS */}
-      <section id="narrative" className="relative z-10 min-h-[82vh] flex items-center py-24 px-4 sm:px-6 lg:px-8">
+      <section id="narrative" className="relative z-10 min-h-[82vh] flex items-center py-20 sm:py-24 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 hidden lg:block h-[420px]" />
-          <div className="lg:col-span-7 space-y-6 gsap-reveal">
+          <div className="lg:col-span-7 min-w-0 space-y-6 gsap-reveal">
             <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-400">
               Chapter II &bull; Adjudication Standard
             </span>
