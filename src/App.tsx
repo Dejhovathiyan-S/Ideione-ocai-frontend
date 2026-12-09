@@ -36,7 +36,7 @@ const AppShell: React.FC = () => {
       <Navbar />
       <main className="flex-1 flex flex-col">
         <Routes>
-          {/* Public Landing Page (automatically redirects logged-in users to /home) */}
+          {/* Root Landing Page (always loads Landing view on /) */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/awards" element={<AwardsPage />} />
           <Route path="/verify/:nominationId" element={<VerifyPage />} />
